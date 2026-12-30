@@ -1,0 +1,95 @@
+#Simple Wire 
+
+module top_module( input in, output out );
+assign out = in;
+endmodule
+
+#Wire 4 
+
+module top_module( 
+    input a,b,c,
+    output w,x,y,z );
+
+    assign {w, x, y, z} = {a, b, b, c};
+
+endmodule
+
+#NOT GATE
+
+module top_module( input in, output out );
+    assign out = ~in;
+endmodule
+
+#AND GATE
+
+module top_module( 
+    input a, 
+    input b, 
+    output out 
+);
+
+    assign out = a & b;
+
+endmodule
+
+
+#NOR GATE
+
+module top_module( 
+    input a, 
+    input b, 
+    output out 
+);
+
+    assign out = ~(a | b);
+
+endmodule
+
+#XNOR GATE
+
+module top_module( 
+    input a, 
+    input b, 
+    output out 
+);
+    assign out = ~(a ^ b); // Alternatively: assign out = a ~^ b;
+endmodule
+
+#Wire declaration 
+
+`default_nettype none
+module top_module(
+    input a,
+    input b,
+    input c,
+    input d,
+    output out,
+    output out_n
+); 
+
+    // Declare two intermediate wires for the AND gate outputs
+    wire and1_out;
+    wire and2_out;
+
+    // Logic gates
+    assign and1_out = a & b;       // First AND gate
+    assign and2_out = c & d;       // Second AND gate
+    assign out      = and1_out | and2_out; // OR gate
+    assign out_n    = ~out;        // NOT gate (inverter)
+
+endmodule
+
+#7458 chip
+
+module top_module ( 
+    input p1a, p1b, p1c, p1d, p1e, p1f,
+    output p1y,
+    input p2a, p2b, p2c, p2d,
+    output p2y 
+);
+
+    assign p1y = (p1a & p1b & p1c) | (p1d & p1e & p1f);
+    assign p2y = (p2a & p2b) | (p2c & p2d);
+
+endmodule
+
